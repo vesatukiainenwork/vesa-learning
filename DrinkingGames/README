@@ -1,0 +1,119 @@
+1. Brief
+--------
+--------
+
+Implementation of drinking-games command that can be used to execute various drinking games
+
+2. Description
+--------------
+--------------
+
+This is C++ project that implements various drinking games that can be executed from command line.
+The games are executed so that there are no failures.
+
+Each game have subdirectory where the game logic has been implemented in C++.
+This is then compiled to library
+
+The game executor has been implemented in this diretory. it implements the drinking-games command.
+based on the chosen game arguments given to the game, it uses the game logic implemented in the subdiretory
+
+Usage: drinking-games <game_name> <arguments to game>
+
+The <game_name> can be one of: liftoff, three-six-slap
+
+To show help and arguments related to specific game, give command
+
+> ./drinking-games <game_name> --help
+
+
+
+3. Environment, build and execution
+-----------------------------------
+-----------------------------------
+
+3.1 Platform
+------------
+
+Ubuntu 24.04
+In case one does not have this installed, easiest way is to create VirtualBox virtual Ubuntu 24.04 machine.
+
+Virtualbox download: https://www.virtualbox.org/wiki/Downloads
+Ubuntu 24.04 virtualbox virtual machine download: https://www.osboxes.org/ubuntu/
+
+
+3.2 Environment
+---------------
+
+Install needed C++ development tools. Give commands in the shell:
+
+>sudo apt update && sudo apt upgrade
+>sudo apt install build-essential
+>sudo apt install cmake
+>sudo apt-get install festival
+
+3.3 Building the executable
+---------------------------
+
+Assuming we are in the source directory DrinkingGames, give commands in the shell:
+> cd ..
+> mkdir build_DrinkingGames
+> cd build_DrinkingGames
+> cmake ../DrinkingGames
+> make
+
+The executable is "drinking-games" in the build_DrinkingGames directory
+
+3.4 Running a drinking game
+---------------------------
+
+In shell:
+
+> ./drinking-games --help
+
+Usage: drinking-games <game_name> <arguments to game>
+
+The <game_name> can be one of: liftoff, three-six-slap, one-one
+
+To show help and arguments related to specific game, give command
+
+drinking-games <game_name> --help
+
+> ./drinking-games liftoff --help
+
+Usage: liftoff [OPTIONS] <number_of_players> <number_of_turns>
+
+OPTIONS:
+   --help: gives more information about the drinking game
+   --voice: turns audio on so that one can hear what each player says
+
+<number_of_players> : positive integer, maximum value is 9223372036854775807
+<number_of_turns> : positive integer, maximum value is 9223372036854775807
+
+....
+....
+
+
+> ./drinking-games liftoff 4 15
+
+------------- Starting liftoff game -----------------
+    number_of_players: 4
+    number_of_turns: 15
+-----------------------------------------------------
+
+Player 1:  "1"
+Player 2:  "2"
+Player 3:  "3"
+Player 4:  "4"
+Player 1:  "5"
+Player 2:  "6"
+Player 3:  "Liftoff!!!!!!"
+Player 4:  "8"
+Player 1:  "9"
+Player 2:  "10"
+Player 3:  "11"
+Player 2:  "12"
+Player 1:  "13"
+Player 4:  "Liftoff!!!!!!"
+Player 3:  "15"
+
+

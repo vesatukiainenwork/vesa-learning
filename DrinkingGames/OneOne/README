@@ -1,0 +1,91 @@
+1. Brief
+--------
+--------
+
+Implementation of C++ class that plays OneOne drinking game.
+The code is compiled to library that can be used by a C++ program to execute the game.
+The code runs the game so that there are no failures.
+See header file OneOneDrinkingGame.h for more instructions how to use the class
+
+
+2. Description
+--------------
+--------------
+
+OneOne is a (drinking) game played as follows:
+1. Players are arranged in a ring. Let the first player be 1, and the last N, clockwise. Player 1 starts the game.
+The game with 8 players:
+   (1)
+(8)   (2)
+(7)   (3)
+(6)   (4)
+  (5)
+
+2. In each turn of the game, the player in turn calls out the number one greater than the previous player.
+Then the turn passes to the next player. The called out numbers start from 1 and are consecutive natural numbers.
+
+3. The game starts clockwise: first player 1, then 2 etc.
+
+4. Whenever the called out number contains at least 1 as one of its digits:
+Instead of the number the player will say "One" as many times as there is digit 1 in the number.
+The number is still incremented.
+
+5. The game ends, when someone violates some rule. The loser has to down a drink!
+
+The C++ class plays sober (read: flawless!) OneOne game with the given number of players and turns.
+The C++ class takes the number of players and turns as command line parameters. Then it prints out the course of the game:
+which player shouted what.
+Constraints:
+- The game has 1 or more turns, and 1 or more players.
+- There are no artificial constraints, except machine integer size.
+
+3. Environment and build
+------------------------
+------------------------
+
+This library is used and built as part of the project in the parent directory.
+That creates executable "drinking-games" that is used to run various drinking games,
+OneOne as one of them.
+See directory ../README.
+
+
+4. Running the game
+--------------------
+--------------------
+
+Usage of drinking-games executable:
+
+Usage: drinking-games <game_name> <arguments to game>
+
+The <game_name> can be one of: liftoff, three-six-slap, one-one
+
+To show help and arguments related to specific game, give command
+
+drinking-games <game_name> --help
+
+Example run:
+
+> ./drinking-games one-one 5 15
+
+------------- Starting one-one game -----------------
+    number_of_players: 5
+    number_of_turns: 15
+-----------------------------------------------------
+
+Player 1:  "one "
+Player 2:  "2"
+Player 3:  "3"
+Player 4:  "4"
+Player 5:  "5"
+Player 1:  "6"
+Player 2:  "7"
+Player 3:  "8"
+Player 4:  "9"
+Player 5:  "one "
+Player 1:  "one one "
+Player 2:  "one "
+Player 3:  "one "
+Player 4:  "one "
+Player 5:  "one "
+
+
